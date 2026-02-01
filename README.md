@@ -1,28 +1,105 @@
-### KUBERNETES
+# Kubernetes Basics
 
-#### Commands 
-minikube start --nodes=2 - створюємо локальний кластер
-touch first_pod.yaml - створюємо yaml file (додаємо опис)
-kubectl apply -f first_pod.yaml - створюємо поду 
-kubectl pods
-kubectl get pod - перевіряємо поди
-pode get ns - перевіряємо неймспейси (можемо перемикатися)
-kubectl get nodes - перевірка статусу код
+This repository contains basic examples of working with **Kubernetes** in a local environment using **Minikube**.
+
+---
+
+## 🚀 Quick Start
+
+### Start a local Kubernetes cluster
+```bash
+minikube start --nodes=2
+Creates a local Kubernetes cluster with 2 nodes.
+
+📦 Working with Pods
+Create a YAML file for a Pod
+```bash
+touch first_pod.yaml
+```
+
+```yaml
+apiVersion: v1
+kind: Pod
+metadata:
+  name: nginx
+spec:
+  containers:
+  - name: nginx
+    image: nginx:1.14.2
+    ports:
+    - containerPort: 80
+```
+
+Create a Pod
+```bash
+kubectl apply -f first_pod.yaml
+```
+
+List Pods
+```bash
+kubectl get pods
+```
+
+Get information about a specific Pod
+```bash
+kubectl get pod
+```
+
+Delete a Pod
+```bash
 kubectl delete pod/nginx
+```
 
-kubectl apply -f rs.yaml - створюємо ReplicaSet 
-ReplicaSet - a controller that ensures a specified number of identical pod replicas are running in a cluster at all times
+🗂 Namespaces
+```bash
+kubectl get ns
+```
 
-kubectl apply -f deploy.yaml - створюємо Deploy 
+Namespaces allow logical separation of resources inside a cluster
+(e.g. default, dev, monitoring).
 
+🖥 Nodes
+Check node status
+```bash
+kubectl get nodes
+```
+
+🔁 ReplicaSet
+Create a ReplicaSet
+```bash
+kubectl apply -f rs.yaml
+```
+
+ReplicaSet is a controller that ensures a specified number of identical Pod replicas are running in a cluster at all times.
+
+📈 Deployment
+Create a Deployment
+```bash
+kubectl apply -f deploy.yaml
+```
+
+Deployment:
+- manages ReplicaSets
+- supports rolling updates
+- simplifies scaling and version updates
+
+
+🧑‍💻 Terminal View
 ![alt text](assets/terminal.png)
 
-k9s — термінальний UI для Kubernetes
+🐶 K9s
+k9s is a terminal-based UI for Kubernetes that simplifies cluster management.
 ![alt text](assets/deploy-k9s.png)
 
-namespace
+Namespace view in k9s
 ![alt text](assets/namespace.png)
 
-Можемо змінити версію та перезапустити - наші поди оновляться:
+🔄 Deployment Update
+After changing the image version and restarting the Deployment, Pods are updated automatically (rolling update):
 ![alt text](assets/deploy-update.png)
 
+
+✅ Useful Tools:
+- kubectl — Kubernetes CLI
+- minikube — local Kubernetes cluster
+- k9s — interactive terminal UI for Kubernetes
