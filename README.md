@@ -6,6 +6,8 @@ This repository contains basic examples of working with **Kubernetes** in a loca
 
 ## 🚀 Quick Start
 
+![alt text](assets/kubernetes-cluster.png)
+
 ### Start a local Kubernetes cluster
 ```bash
 minikube start --nodes=2
@@ -103,3 +105,9 @@ After changing the image version and restarting the Deployment, Pods are updated
 - kubectl — Kubernetes CLI
 - minikube — local Kubernetes cluster
 - k9s — interactive terminal UI for Kubernetes
+
+##### ReplicaSet:
+![alt text](assets/replica-set.png)
+
+##### Horizontal Pod Autoscaler (HPA):
+![alt text](assets/pod-autoscaler.png)
